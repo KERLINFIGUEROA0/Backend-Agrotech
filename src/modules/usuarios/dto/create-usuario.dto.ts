@@ -1,3 +1,4 @@
+// dto/create-usuario.dto.ts
 import { IsString, IsNumber, IsEmail } from 'class-validator';
 
 export class CreateUsuarioDto {
@@ -20,8 +21,8 @@ export class CreateUsuarioDto {
   correo: string;
 
   @IsString()
-  passwordHash: string;
+  password: string;   // 👈 cambio: password plano
 
   @IsNumber()
-  tipoUsuario: number;  // 👈 se usa solo el id de la relación
+  tipoUsuario: number;
 }

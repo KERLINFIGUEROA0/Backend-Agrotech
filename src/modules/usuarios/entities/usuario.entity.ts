@@ -20,7 +20,7 @@ export class Usuario {
   @Column({
     name: 'Id_Identificacion',
     type: 'bigint',
-    unique: true
+    unique: true,
   })
   identificacion: number;
 
@@ -38,6 +38,12 @@ export class Usuario {
 
   @Column({ name: 'Password_Hash', length: 255 })
   passwordHash: string;
+
+  @Column({ type: 'varchar', length: 255, nullable: true })
+  resetToken: string | null;
+
+  @Column({ type: 'timestamp', nullable: true })
+  resetExpira: Date | null;
 
   @ManyToOne(() => TipoUsuario, (tipoUsuario) => tipoUsuario.usuarios)
   tipoUsuario: TipoUsuario;

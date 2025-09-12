@@ -1,6 +1,15 @@
-import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from "typeorm";
+// src/permisos/entities/permiso.entity.ts
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  ManyToOne,
+  OneToMany,
+  JoinColumn,
+} from "typeorm";
 import { RolPermiso } from "../../rol_permiso/entities/rol_permiso.entity";
 import { UsuarioPermiso } from "../../usuarios_permisos/entities/usuarios_permiso.entity";
+import { Modulo } from "../../modulos/entities/modulo.entity";
 
 @Entity("permisos")
 export class Permiso {
@@ -12,6 +21,10 @@ export class Permiso {
 
   @Column({ name: "descripcion", type: "varchar", length: 150, nullable: true })
   descripcion: string;
+
+  @ManyToOne(() => Modulo, (modulo) => modulo.permisos, { onDelete: "CASCADE" })
+  @JoinColumn({ name: "modulo_id" })
+  modulo: Modulo;
 
   @OneToMany(() => RolPermiso, (rolPermiso) => rolPermiso.permiso)
   rolPermisos: RolPermiso[];
